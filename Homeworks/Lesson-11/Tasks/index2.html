@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задача 2</title>
+</head>
+<body>
+    <h1>Задача 2</h1>
+    <p>
+        Дано інформацію про прибуток К магазинів протягом тижня. Знайти :
+    </p>
+
+    <script>
+        let profits = [
+            [120, 230, 170, 310, 190, 400, 280],
+            [90, 160, 240, 210, 350, 180, 370],
+            [300, 250, 190, 140, 220, 330, 110]
+        ]
+        console.table(profits)
+
+        //1) загальний прибуток кожного масиву за тиждень
+        let shopProfits = profits.map(shop => 
+            shop.reduce (
+                (sum, dayProfit) => sum + dayProfit, 
+                0
+            )
+        )
+        console.log(shopProfits) 
+        
+        
+
+        //2) загальний прибуток усіх магазинів по дням (загальний прибуток усіх магазинів за понеділок, за вівторок, і т.д.)
+        let dailyProfits = []
+
+        for (let dayIndex = 0; dayIndex < profits[0].length; dayIndex++) {
+            let sum = 0
+            for (let shopIndex = 0; shopIndex < profits.length; shopIndex++) {
+                sum = sum + profits[shopIndex][dayIndex]
+                }
+            dailyProfits.push(sum)
+        }
+        console.log(dailyProfits) 
+
+
+
+        //3) загальний прибуток за робочі дні
+        let profitWorkDays = 0
+
+        for (let dayIndex = 0; dayIndex < 5; dayIndex++) {
+            
+            for (let shopIndex = 0; shopIndex < profits.length; shopIndex++) {
+                profitWorkDays = profitWorkDays + profits[shopIndex][dayIndex]
+                }
+        }
+        console.log(profitWorkDays) 
+
+
+
+        //4) загальний прибуток за вихідні дні
+        let profitWeekendDays = 0
+
+        for (let dayIndex = 5; dayIndex < 7; dayIndex++) {
+            
+            for (let shopIndex = 0; shopIndex < profits.length; shopIndex++) {
+                profitWeekendDays = profitWeekendDays + profits[shopIndex][dayIndex]
+                }
+        }
+        console.log(profitWeekendDays)
+
+
+
+        //5) максимальний прибуток за середу
+        let max = profits[0][2]
+        let maxWednesdayProfit = profits.reduce((max, shop) =>
+            shop[2] > max ? shop[2] : max, profits[0][2]
+            )
+        console.log(maxWednesdayProfit)
+        
+        
+
+        //6) сформувати загальний список (одновимірний масив) зі значенням, які що більші за 200
+        let more200 = profits.flat().filter(profit =>
+                        profit > 200)
+        console.log(more200)                
+
+
+
+
+
+
+
+
+    </script>    
+</body>
+</html>

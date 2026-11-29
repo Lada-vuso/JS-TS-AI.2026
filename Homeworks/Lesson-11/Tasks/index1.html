@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задача 1</title>
+</head>
+<body>
+    <h1>Задача 1</h1>
+    <p>
+        Знайти суми елементів у вказаній області (зафарбована область охоплює відповідну половину рядків і стовпців)
+    </p>
+
+    <script>
+        let numbers = [
+            [1, 2, 3, 4],
+            [5, 6, 7, 8],
+            [9, 10, 11, 12],
+            [13, 14, 15, 16]
+        ]
+
+        console.table(numbers)
+
+        //1. номери рядків від 0 до половини, стовпці від 0 до половини
+        /* let sum = 0
+        for (let rowIndex = 0; rowIndex < numbers.length / 2; rowIndex++) {
+            for (let colIndex = 0; colIndex < numbers[rowIndex].length / 2; colIndex++) {
+                sum += numbers[rowIndex][colIndex]
+            }
+        }
+        document.write(`sum=${sum}`) */
+
+
+
+        //2. номери рядків від 0 до половини, стовпці від половини до кінця
+        /* let sum = 0
+        for (let rowIndex = 0; rowIndex < numbers.length / 2; rowIndex++) {
+            for (let colIndex = numbers[rowIndex].length / 2; colIndex < numbers[rowIndex].length; colIndex++) {
+                sum += numbers[rowIndex][colIndex]
+            }
+        }
+        document.write(`sum=${sum}`) */
+
+
+
+        //3. номери рядків (від половини до кінця, стовпці від 0 до половини
+        /* let sum = 0
+        for (let rowIndex = numbers.length / 2; rowIndex < numbers.length; rowIndex++) {
+            for (let colIndex = 0; colIndex < numbers[rowIndex].length / 2; colIndex++) {
+                sum += numbers[rowIndex][colIndex]
+            }
+        }
+        document.write(`sum=${sum}`) */
+
+
+
+        //4. номери рядків від половини до кінця , стовпці від половини до кінця
+        /* let sum = 0
+        for (let rowIndex = numbers.length / 2; rowIndex < numbers.length; rowIndex++) {
+            for (let colIndex = numbers[rowIndex].length / 2; colIndex < numbers[rowIndex].length; colIndex++) {
+                sum += numbers[rowIndex][colIndex]
+            }
+        }
+        document.write(`sum=${sum}`) */
+
+
+
+        //5. Суму парних рядків
+        /* let sum = 0
+        for (let rowIndex = 0; rowIndex < numbers.length; rowIndex +=2) {
+            for (let colIndex = 0; colIndex < numbers[rowIndex].length; colIndex++) {
+                sum += numbers[rowIndex][colIndex]
+            }
+        }
+        document.write(`sum=${sum}`) */
+
+
+
+        //6. Суму непарних стовпців
+        /* let sum = 0
+        for (let rowIndex = 0; rowIndex < numbers.length; rowIndex++) {
+            for (let colIndex = 1; colIndex < numbers[rowIndex].length; colIndex +=2) {
+                sum += numbers[rowIndex][colIndex]
+            }
+        }
+        document.write(`sum=${sum}`) */
+
+
+
+        //7. У парних рядках – непарні стовпці, у непарних – парні.
+        let sum = 0
+        for (let rowIndex = 0; rowIndex < numbers.length; rowIndex +=2) {
+            for (let colIndex = 1; colIndex < numbers[rowIndex].length; colIndex +=2) {
+                sum += numbers[rowIndex][colIndex]
+            }
+        }
+        for (let rowIndex = 1; rowIndex < numbers.length; rowIndex +=2) {
+            for (let colIndex = 0; colIndex < numbers[rowIndex].length; colIndex +=2) {
+                sum += numbers[rowIndex][colIndex]
+            }
+        }
+        document.write(`sum=${sum}`)
+
+
+       /*  ще варіант */
+        /* for (let rowIndex = 0; rowIndex < numbers.length; rowIndex++) {
+            for (let colIndex = 0; colIndex < numbers[rowIndex].length; colIndex++) {
+                if ((rowIndex % 2 === 0 && colIndex % 2 !== 0) ||
+                    (rowIndex % 2 !== 0 && colIndex % 2 === 0)) {
+                    sum += numbers[rowIndex][colIndex]
+                }
+            }
+        } */
+
+        /* джпт підказав математичну закономірність */
+        /* if ((rowIndex + colIndex) % 2 !== 0) {
+            sum += numbers[rowIndex][colIndex]
+        } */
+
+
+
+    </script>    
+</body>
+</html>
