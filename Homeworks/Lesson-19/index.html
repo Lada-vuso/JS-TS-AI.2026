@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашня робота №19</title>
+</head>
+<body>
+    <h1>Домашня робота №19</h1>
+
+    <h3>Задача 2</h3>
+    <p>Дано 5 елементів input. 
+        При введенні значення у якийсь із них необхідно автоматично заповнювати інші,<br>
+        усі попередні у спадному порядку(кожен попередній має значення на 1 менше за наступний), <br>
+        усі наступні на 1 більше (кожен наступне на 1 більше за попереднього)</p>
+    <input type="number" id="value1"  oninput="updateValues(1)">
+    <input type="number" id="value2"  oninput="updateValues(2)">
+    <input type="number" id="value3"  oninput="updateValues(3)">
+    <input type="number" id="value4"  oninput="updateValues(4)">
+    <input type="number" id="value5"  oninput="updateValues(5)">
+
+    <h3>Задача 5 — Вибір товарів</h3>
+    <p>Відображаємо картки товарів, які користувач може вибирати.<br>
+        Вибраний товар має зелену рамку (при кліку робити toogle з класом вибраного елемента)</p>
+
+    <div class="product" id="product1" onclick="selectProduct(1)">
+        <h4>Ноутбук Lenovo</h4>
+        <p>600 €</p>
+    </div>
+
+    <div class="product" id="product2" onclick="selectProduct(2)">
+        <h4>Ноутбук ASUS</h4>
+        <p>750 €</p>
+    </div>
+
+    <div class="product" id="product3" onclick="selectProduct(3)">
+        <h4>Ноутбук HP</h4>
+        <p>800 €</p>
+    </div>
+
+    <style>
+        .product {
+            display: inline-block;
+            border: 7px solid gray;
+            padding: 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .selected {
+            border-color: green;
+        }
+    </style>
+
+    <h3>Задача 6 — Списки спортсменів</h3>
+    <p>Дано список спортсменів. Потрібно сформувати список тих,<br>
+        які будуть брати участь у змаганні. При цьому є два стовпці. <br>
+        В одному відображені всі спортсмени, в іншому – список тих, <br>
+        хто був вибраний. При натисканні на зелену стрілку спортсмен <br>
+        переміщається у список для змагань. При натисканні на червону стрілку <br>
+        спортсмен переміщається у загальний список.</p>
+
+        <div class="athleteLists">
+    <div>
+        <h4>Загальний список</h4>
+        <ul id="availableAthletes">
+            <li onclick="moveAthlete(this)">Іван Петренко</li>
+            <li onclick="moveAthlete(this)">Петро Іваненко</li>
+            <li onclick="moveAthlete(this)">Степан Гавриленко</li>
+            <li onclick="moveAthlete(this)">Яків Василенко</li>
+            <li onclick="moveAthlete(this)">Роман Андрусенко</li>
+            <li onclick="moveAthlete(this)">Семен Кузнеченко</li>
+        </ul>
+    </div>
+
+    <div>
+        <h4>Обрані для змагання</h4>
+        <ul id="selectedAthletes"></ul>
+    </div>
+    
+    <style>
+
+        .athleteLists {
+            display: flex;
+            gap: 20px;
+        }
+
+        #availableAthletes,
+        #selectedAthletes {
+            list-style: none;
+            border: 2px solid black;
+            padding: 8px;
+            width: 200px;
+            min-height: 180px;
+        }
+
+        #availableAthletes li,
+        #selectedAthletes li {
+            border: 1px solid gray;
+            padding: 6px;
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+
+        #availableAthletes li,
+        #selectedAthletes li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #availableAthletes li::after {
+            content: "➜";
+            color: green;
+            font-size: 20px;
+        }
+
+        #selectedAthletes li::after {
+            content: "⬅";
+            color: red;
+            font-size: 20px;
+        }
+    </style>
+
+    <script src="task2.js"></script>
+    <script src="task5.js"></script>
+    <script src="task6.js"></script>
+</body>
+</html>
