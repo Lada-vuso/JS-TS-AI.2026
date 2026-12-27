@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашня робота №18</title>
+</head>
+<body>
+    <h1>Домашня робота №18</h1>
+
+    <h3>Задача 1 - Калькулятор</h3>
+    <!-- <button onclick="runTask1()">Запустити задачу 1</button> -->
+
+    <input type="number" id="firstNumber" placeholder="0">
+    <input type="number" id="secondNumber" placeholder="0">
+
+    <input type="button" value="+" onclick="calculate('add')">
+    <input type="button" value="-" onclick="calculate('subtract')">
+    <input type="button" value="*" onclick="calculate('multiply')">
+    <input type="button" value="/" onclick="calculate('divide')">
+
+    <input type="number" id="result" value="0" readonly> 
+
+    <h3>Задача 2 — Конвертер валют</h3>
+
+    <input type="number" id="uah" placeholder="Сума в гривнях">
+    <button onclick="convertCurrency()">Конвертувати</button>
+
+    <input type="number" id="eur" readonly placeholder="Євро">
+    <input type="number" id="usd" readonly placeholder="Долари">
+
+    <h3>Задача 5 — Випадкова таблиця</h3>
+
+    <input type="number" id="rowCount" placeholder="Кількість рядків">
+    <input type="number" id="columnCount" placeholder="Кількість стовпців">
+
+    <button onclick="createRandomTable()">Створити таблицю</button>
+
+    <div id="tableContainer"></div>
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+        td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+    </style>
+
+    <script src="task1.js"></script>
+    <script src="task2.js"></script>
+    <script src="task5.js"></script>
+</body>
+</html>
