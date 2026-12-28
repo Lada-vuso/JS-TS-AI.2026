@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашня робота №20</title>
+</head>
+<body>
+    <h1>Домашня робота №20</h1>
+
+    <h3>Задача 4 — Підрахунок кліків</h3>
+    <p>На сторінці міститься певна кількість кнопок і інпутів. <br>
+        Підраховувати загальну кількість кліків окремо на кнопках і окремо на інпутах.</p>
+    
+    <button onclick="countButtonClick()">Кнопка 1</button>
+    <button onclick="countButtonClick()">Кнопка 2</button>
+
+    <input type="text" onclick="countInputClick()" placeholder="Поле 1">
+    <input type="text" onclick="countInputClick()" placeholder="Поле 2">
+
+    <p>Кліків на кнопках: <span id="buttonClicks">0</span></p>
+    <p>Кліків на полях: <span id="inputClicks">0</span></p>
+
+    <script src="task4.js"></script>
+
+    <h3>Задача 7 — Дінамічний пошук працівників</h3>
+    <p> Є список працівників і поле пошуку. При введенні відображаються усі, які містять вказаний фрагмент</p>
+
+    <label for="employeeSearch">Ім'я:</label>
+    <input type="text" id="employeeSearch"
+        placeholder="Пошук" oninput="searchEmployees()">
+
+    <ul id="employeeList">
+        <li>Іванов І.І.</li>
+        <li>Петров П.П.</li>
+        <li>Іваненко І.П.</li>
+        <li>Скрипка С.П.</li>
+        <li>Гончаренко Г.О.</li>
+        <li>Івась І.І.</li>
+    </ul>
+    <style>
+        .hidden {
+        display: none;
+        }
+    </style>
+
+<script src="task7.js"></script>
+
+
+    
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+"use strict";
+let buttonClickCount = 0;
+let inputClickCount = 0;
+function countButtonClick() {
+    buttonClickCount++;
+    let buttonClicks = document.getElementById("buttonClicks");
+    buttonClicks.textContent = String(buttonClickCount);
+}
+function countInputClick() {
+    inputClickCount++;
+    let inputClicks = document.getElementById("inputClicks");
+    inputClicks.textContent = String(inputClickCount);
+}
