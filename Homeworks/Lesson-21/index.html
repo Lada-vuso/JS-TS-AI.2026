@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашня робота №21</title>
+</head>
+<body>
+    <h1>Домашня робота №21</h1>
+
+    <h3>Задача 0 — Наслідування класів</h3>
+    <p>Розробити клас Person (поля:ім'я, вік, адреса; методи: toString, визначення року народження). <br>
+        На основі класу Person  розробити клас Worker <br>
+        (додати поля: посада, розмір заробітної плати, кількість відсотів оподаткування; <br>
+        методи:визначення кількості виплачених коштів за рік, та визначення розміру податків)</p>
+
+        <button onclick="runTask0()">Перевірити працівника</button>
+
+        
+
+    <h3>Задача 4 — Виправлення оцінки</h3>
+    <p>Користувач задає місяць навчання учня <br>
+        (перевіряти чи є числом, чи від 1 до 12, чи не канікули) <br>
+        та оцінку (перевіряти чи є числом, чи від 1 до 100). <br>
+        Вивести чи зможе він виправити оцінку <br>
+        (якщо оцінка погана і це не останній місяць у семестрі).<br>
+        Обробку усіх помилок зробити з використанням відповідних класів.</p>
+
+        <input type="text" id="month" placeholder="Місяць (1–12)">
+        <input type="text" id="grade" placeholder="Оцінка (1–100)">
+
+        <button onclick="checkGrade()">Перевірити</button>
+
+        <p id="result"></p>
+
+
+
+    <h2>Задачі на Date</h2>
+
+        <h3>Задача 1. Час на сайті</h3>
+            <p>Ви перебуваєте на сайті: <span id="minutesOnSite">0</span> хв.</p>
+
+
+
+        <h3>Задача 2. Тривалість процедури (30 хвилин)</h3>
+            <input type="time" id="procedureStart">
+            <button onclick="checkProcedure()">Перевірити</button>
+
+            <p id="procedureResult"></p>
+
+
+
+        <h3>Задача 3. До кінця робочого дня</h3>
+            <button onclick="showTimeUntilEnd()">Розрахувати</button>
+            <p id="timeUntilEnd"></p>
+
+
+
+        <h3>Задача 4. Дата в межах поточного тижня</h3>
+            <input type="datetime-local" id="checkDate">
+            <button onclick="checkCurrentWeek()">Перевірити</button>
+
+            <p id="weekResult"></p>
+
+
+
+        <h3>Задача 5. До початку робочого дня</h3>
+            <p id="timeUntilBegin"></p>
+
+
+
+        <h3>Задача 6. Час у різних містах</h3>
+            <button onclick="showWorldTime()">Показати час</button>
+
+            <p>Лондон: <span id="londonTime"></span></p>
+            <p>Париж: <span id="parisTime"></span></p>
+            <p>Сідней: <span id="sydneyTime"></span></p>
+
+
+
+        <h3>Задача 7. Найстарший студент</h3>
+            <button onclick="findOldestStudent()">Знайти найстаршого</button>
+            <p id="oldestStudentResult"></p>
+
+
+
+        <h3>Задача 8. Час до першого руху мишкою</h3>
+            <p id="mouseMoveResult">Очікуємо руху мишкою...</p>
+
+
+
+        <h3>Задача 9. Декретна відпустка</h3>
+            <input type="date" id="leaveStart">
+            <button onclick="checkLeave()">Перевірити</button>
+
+            <p id="leaveResult"></p>
+
+
+
+        <h3>Задача 10. Термін придатності йогурту</h3>
+            <input type="date" id="productionDate">
+            <input type="number" id="shelfLife" placeholder="Днів придатності">
+
+            <button onclick="checkYogurt()">Перевірити</button>
+
+            <p id="yogurtResult"></p>
+
+
+
+        <h3>Задача 12. Порівняння сортування</h3>
+            <button onclick="compareSorting()">Порівняти</button>
+            <p id="sortingResult"></p>
+
+
+    
+    <script src="task0.js"></script>
+    <script src="task4.js"></script>
+    <script src="dateTasks.js"></script>
+
+</body>
+</html>
