@@ -133,9 +133,14 @@ function showTimeUntilBegin() {
 
     let minutesUntilBegin = 8 * 60 - (hours * 60 + minutes)
 
+    let endWorkDay = new Date()
+    endWorkDay.setHours(18, 0, 0, 0)
+
     let timeUntilBegin = document.getElementById("timeUntilBegin") as HTMLParagraphElement
 
-    if (minutesUntilBegin <= 0) {
+    if (now.getTime() >= endWorkDay.getTime()) {
+        timeUntilBegin.textContent = "Робочий день уже закінчився"
+    } else if (minutesUntilBegin <= 0) {
         timeUntilBegin.textContent = "Вітаємо! Робочий день уже розпочався"
     } else {
         timeUntilBegin.textContent = `До початку робочого дня залишилося ${minutesUntilBegin} хв.`
